@@ -6,14 +6,15 @@
   <meta name="theme-color" content="#c3defb">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://embed.music.apple.com; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>Тайный Санта · Новогодний подарок для Юли</title>
-  <meta name="description" content="Юля, у Деда Мороза есть для тебя маленький новогодний сюрприз!">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Тайный Санта · Новогодняя почта</title>
+  <meta name="description" content="Для открытия письма от Тайного Санты отсканируйте личный QR-код.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ctext y='40' font-size='41'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="winter.css?v=2">
-  <link rel="preload" as="image" href="assets/moroz.webp" fetchpriority="low">
+  <link rel="stylesheet" href="winter.css?v=3">
+  <link rel="author" href="assets/piano-credits.txt">
   <script src="envelope.js" defer></script>
-  <script src="winter.js?v=2" defer></script>
+  <script src="delivery.js" defer></script>
+  <script src="winter.js?v=3" defer></script>
 </head>
 <body>
   <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -77,124 +78,22 @@
 
   <div class="scene">
     <div class="landscape" aria-hidden="true"></div>
-    <audio class="score" preload="auto" loop src="assets/snowfall.mp3"></audio>
-    <header>
-      <div class="brand"><svg aria-hidden="true"><use href="#flake"/></svg>Тайный Санта</div>
-      <button class="music sound" type="button" aria-label="Выключить музыку" title="Выключить музыку" aria-pressed="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 9h4l5-4v14l-5-4H3z"/>
-          <path class="loud" d="M15.5 8.5a5 5 0 0 1 0 7M18 5a9.5 9.5 0 0 1 0 14"/>
-          <path class="quiet" d="M16 10l5 5M21 10l-5 5"/>
-        </svg>
-      </button>
-      <button class="music" type="button" aria-label="Музыка · Wham! — Last Christmas" aria-controls="player" aria-expanded="false" title="Wham! — Last Christmas">
-        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10 21V7l13-3v14M10 11l13-3"/>
-          <ellipse cx="6.5" cy="21" rx="3.5" ry="3" fill="currentColor"/><ellipse cx="19.5" cy="18" rx="3.5" ry="3" fill="currentColor"/>
-        </svg>
-      </button>
-      <section id="player" aria-label="Музыка" hidden>
-        <div class="track"></div>
-        <div class="track-controls">
-          <a target="_blank" rel="noopener noreferrer" href="https://music.apple.com/ru/album/last-christmas/1169564136?i=1169565326">Открыть в Apple Music</a>
-          <button type="button" class="stop-music">Остановить</button>
-        </div>
-      </section>
-    </header>
-
-    <main>
-      <section class="post" aria-labelledby="salutation">
-        <h1 id="salutation" tabindex="-1"><span>Юля,</span> тебе письмо!</h1>
-        <button class="unseal" type="button" aria-label="Открыть письмо">
-          <span class="mail" aria-hidden="true">
-            <span class="lining"></span>
-            <span class="insert"><svg><use href="#flake"/></svg></span>
-            <span class="pocket"></span>
-            <span class="lid"></span>
-            <span class="edge"></span>
-            <span class="wax"><svg><use href="#flake"/></svg></span>
-            <svg class="sprig"><use href="#sprig"/></svg>
-            <svg class="sprig lower"><use href="#sprig"/></svg>
-            <svg class="spark s1"><use href="#star"/></svg>
-            <svg class="spark s2"><use href="#star"/></svg>
-            <svg class="spark s3"><use href="#star"/></svg>
-            <svg class="spark s4"><use href="#star"/></svg>
-          </span>
-          <span class="cta">
-            <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="5" width="24" height="18" rx="3"/><path d="M3 7l11 8 11-8"/>
-            </svg>Открыть письмо
-          </span>
-        </button>
-      </section>
-      <div class="visitor" hidden>
-        <div class="santa">
-          <div class="santa-art" role="img" aria-label="Улыбающийся Дед Мороз в красной шубе машет Юле варежкой и протягивает подарок.">
-            <div class="body"></div><div class="wave"></div>
-            <svg class="shine a"><use href="#star"/></svg>
-            <svg class="shine b"><use href="#star"/></svg>
-            <svg class="shine c"><use href="#star"/></svg>
-          </div>
-          <div class="box-hit" aria-hidden="true"></div>
-        </div>
-      </div>
-      <div class="welcome" hidden>
-        <h1 tabindex="-1">
-          <span class="hello">Здравствуй,</span>
-          <span class="name">Юля!
-            <svg class="swash" aria-hidden="true" viewBox="0 0 300 44">
-              <path d="M3 40Q116 -3 272 9C170 5 69 26 3 40Z" fill="currentColor"/>
-              <path d="M120 26Q184 8 278 15" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-            <svg class="spark s1" aria-hidden="true"><use href="#star"/></svg>
-            <svg class="spark s2" aria-hidden="true"><use href="#star"/></svg>
-            <svg class="spark s3" aria-hidden="true"><use href="#star"/></svg>
-            <svg class="spark s4" aria-hidden="true"><use href="#star"/></svg>
-          </span>
-        </h1>
-        <p>Я принёс тебе подарок<br>от твоего Тайного Санты!</p>
-        <button class="open cta" type="button">
-          <svg aria-hidden="true"><use href="#gift"/></svg>Открыть подарок
-        </button>
-      </div>
-      <section class="reveal" aria-labelledby="wish" hidden>
-        <div class="letter">
+    <div id="entry">
+      <header><div class="brand"><svg aria-hidden="true"><use href="#flake"/></svg>Тайный Санта</div></header>
+      <main class="gate">
+        <section class="letter" aria-live="polite" aria-labelledby="gate-title">
           <div class="ornaments" aria-hidden="true"><svg><use href="#flake"/></svg></div>
-          <h2 tabindex="-1" id="wish">С Новым годом, Юля!</h2>
-          <p class="message">Пусть в новом году у тебя будет больше времени для себя и маленьких радостей.</p>
-          <img class="beauty" src="assets/present.webp" alt="" width="850" height="425">
-          <h3>Подарочный сертификат</h3>
-          <p class="category">на покупку косметики</p>
-          <div class="unlock">
-            <p class="notice" role="status"></p>
-            <form hidden autocomplete="off">
-              <label for="key">Введи секретный код от Тайного Санты</label>
-              <div class="entry">
-                <input type="password" id="key" autocomplete="off" autocapitalize="none" autocorrect="off" required maxlength="80" spellcheck="false" aria-describedby="hint" placeholder="Секретный код">
-                <button class="view-key" aria-label="Показать код" type="button" aria-pressed="false">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                    <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
-                    <path class="slash" d="M4 4L20 20"/>
-                  </svg>
-                </button>
-              </div>
-              <p id="hint" role="alert"></p>
-              <button type="submit" class="unlock-button cta">Получить сертификат</button>
-            </form>
-            <button type="button" class="retry" hidden>Попробовать ещё раз</button>
-          </div>
-          <a class="claim cta" hidden rel="noopener noreferrer" target="_blank">
-            <svg aria-hidden="true"><use href="#gift"/></svg><span>Открыть сертификат</span>
-          </a>
-          <button type="button" class="relock" hidden>Скрыть сертификат</button>
-          <p class="signature">Твой Тайный Санта</p>
-        </div>
-        <button class="restart" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.9 8"/></svg>
-          Ещё раз
-        </button>
-      </section>
-    </main>
+          <h1 id="gate-title">Письмо от Санты</h1>
+          <svg class="scan-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17V9q0-5 5-5h8m30 0h8q5 0 5 5v8m0 30v8q0 5-5 5h-8m-30 0H9q-5 0-5-5v-8"/>
+            <rect x="14" y="21" width="36" height="24" rx="3"/><path d="m15 23 17 12 17-12"/>
+          </svg>
+          <p id="gate-message">Отсканируй QR‑код с открытки камерой телефона и открой ссылку.</p>
+          <noscript>Для открытия письма включи JavaScript в браузере.</noscript>
+          <button type="button" class="retry" id="reload" hidden>Попробовать ещё раз</button>
+        </section>
+      </main>
+    </div>
     <canvas class="weather" aria-hidden="true"></canvas>
   </div>
 </body>

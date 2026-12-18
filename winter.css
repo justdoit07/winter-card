@@ -96,25 +96,9 @@ header {
 }
 .music { width: clamp(46px,3.8vw,60px); aspect-ratio: 1 }
 .music svg { width: 50%; height: 50% }
-.sound { margin-left: auto; margin-right: 9px }
+.sound { margin-left: auto }
 .sound[aria-pressed=true] .quiet, .sound[aria-pressed=false] .loud { display: none }
 .sound[aria-pressed=false] { color: #a7202b }
-.music[aria-expanded=true], .music.attached { color: var(--red) }
-#player {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
-  width: min(390px,89vw);
-  padding: 8px;
-  background: #fff;
-  border: 1px solid #f0dfc0;
-  border-radius: 20px;
-  box-shadow: 0 12px 32px #1a3e6644;
-}
-.track iframe { width: 100%; height: 175px; display: block; border: 0; border-radius: 13px }
-.track-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 6px 0; font-size: .9rem }
-.track-controls a { text-decoration: underline; text-underline-offset: 3px }
-.stop-music { background: transparent; padding: 10px 0; color: var(--red) }
 .retry { margin: .6em auto; background: transparent; text-decoration: underline }
 .music:active, .restart:active { transform: scale(.93) }
 
@@ -600,3 +584,16 @@ h3 { font: 650 1.54em/1.23 var(--book); letter-spacing: -.025em }
   .unseal .cta { padding: .68em 1.6em; font-size: .98rem }
   .mail { width: min(38vw,62svh) }
 }
+
+.gate {
+  display: grid;
+  place-items: center;
+  min-height: inherit;
+  padding: 82px 20px 50px;
+}
+#entry { min-height: inherit }
+.gate .letter { animation: appear .5s ease-out backwards; width: min(100%,26em); padding: 2.4em 1.65em }
+#gate-title { font: 400 min(9vw,2.95em)/1.2 var(--pen); color: var(--red); letter-spacing: 0; margin: .44em auto .28em; -webkit-text-stroke: .012em }
+.scan-icon { display: block; width: 3.4em; height: 3.4em; margin: 1.18em auto; color: var(--ink) }
+#gate-message { font-size: 1.09em; max-width: 20em; margin: auto; text-wrap: balance }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
