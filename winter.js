@@ -20,7 +20,7 @@ async function deliver() {
   const abort = new AbortController();
   const timer = setTimeout(()=>abort.abort(),25000);
   try {
-    const response = await fetch('letter-v3.bin?v=4',{credentials:'omit',redirect:'error',signal:abort.signal});
+    const response = await fetch('letter-v3.bin?v=5',{credentials:'omit',redirect:'error',signal:abort.signal});
     if (!response.ok) throw Error('delivery');
     const {template,piano} = await Delivery.open(ticket,await response.arrayBuffer());
     if (ticket !== Envelope.ticketFrom(location.hash)) return;
@@ -94,11 +94,68 @@ function startCard(ticket,piano) {
   const message = $('.notice');
   const hint = $('#hint');
   const claim = $('.claim');
+  const certificate = $('.certificate');
+  const pdfView = $('.pdf-view');
+  const pdfOpen = $('.pdf-open');
+  const pdfStatus = $('.pdf-status');
+  const pageCanvas = $('.pdf-view canvas');
+  const letter = $('.reveal .letter');
   const relock = $('.relock');
   const toggle = $('.view-key');
   const submit = $('.unlock-button');
   let packet;
   let generation = 0;
+  let activeDocument;
+
+  // Render the actual PDF locally. No upload to a document viewer or third-party CDN.
+  async function displayPdf(bytes,task) {
+    let loading;
+    try {
+      const pdfjs = await import('./assets/pdf.min.js');
+      if (task !== generation) return;
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL('assets/pdf.worker.min.js',document.baseURI).href;
+      loading = pdfjs.getDocument({data:bytes, isEvalSupported:false, useWasm:false,
+        useWorkerFetch:false, enableXfa:false, disableAutoFetch:true});
+      activeDocument = loading;
+      const doc = await loading.promise;
+      const page = await doc.getPage(1);
+      if (task !== generation) return;
+      const size = page.getViewport({scale:1});
+      const viewport = page.getViewport({scale:2048/Math.max(size.width,size.height)});
+      // Draw off screen so that closing the card cannot expose a partially rendered page.
+      const buffer = document.createElement('canvas');
+      buffer.width = Math.ceil(viewport.width);
+      buffer.height = Math.ceil(viewport.height);
+      await page.render({canvasContext:buffer.getContext('2d'),viewport}).promise;
+      if (task !== generation) return;
+      pageCanvas.width = buffer.width;
+      pageCanvas.height = buffer.height;
+      pageCanvas.getContext('2d').drawImage(buffer,0,0);
+      buffer.width = buffer.height = 0;
+      pdfStatus.textContent = doc.numPages>1 ? 'Здесь первая страница. Открой PDF, чтобы увидеть все страницы.' : '';
+      pdfView.hidden = false;
+    } catch {
+      if (task===generation) pdfStatus.textContent = 'Чтобы посмотреть сертификат, нажми «Открыть PDF» или скачай его.';
+    } finally {
+      if (loading && loading===activeDocument) {
+        activeDocument = null;
+        loading.destroy().catch(()=>{});
+      }
+    }
+  }
+  function showCertificate(pdf,task) {
+    const file = new Blob([pdf],{type:'application/pdf'});
+    const url = URL.createObjectURL(file);
+    for (const link of [claim,pdfOpen,pdfView]) link.href = url;
+    panel.hidden = true;
+    letter.classList.add('unwrapped');
+    reveal.setAttribute('aria-labelledby','gift-title');
+    certificate.hidden = false;
+    pdfStatus.textContent = 'Открываю сертификат…';
+    $('#gift-title').focus({preventScroll:true});
+    window.scrollTo(0,0);
+    displayPdf(pdf,task);
+  }
   function showCode(visible) {
     field.type = visible ? 'text' : 'password';
     toggle.setAttribute('aria-label',visible ? 'Скрыть код' : 'Показать код');
@@ -106,10 +163,15 @@ function startCard(ticket,piano) {
   }
   function clearGift() {
     generation++;
+    if (activeDocument) activeDocument.destroy().catch(()=>{});
+    activeDocument = null;
     if (claim.protocol === 'blob:') URL.revokeObjectURL(claim.href);
-    claim.removeAttribute('href');
-    claim.removeAttribute('download');
-    claim.hidden = relock.hidden = form.hidden = retry.hidden = true;
+    for (const link of [claim,pdfOpen,pdfView]) link.removeAttribute('href');
+    pageCanvas.width = pageCanvas.height = 0;
+    pdfStatus.textContent = '';
+    letter.classList.remove('unwrapped');
+    reveal.setAttribute('aria-labelledby','wish');
+    certificate.hidden = pdfView.hidden = form.hidden = retry.hidden = true;
     panel.hidden = false;
     field.value = hint.textContent = message.textContent = '';
     field.removeAttribute('aria-invalid');
@@ -125,7 +187,7 @@ function startCard(ticket,piano) {
     submit.disabled = true;
     submit.textContent = 'Загружаю подарок…';
     try {
-      const response = await fetch('gift.txt',{cache:'no-store',credentials:'omit',redirect:'error'});
+      const response = await fetch('gift.txt?v=5',{cache:'no-store',credentials:'omit',redirect:'error'});
       if (!response.ok) throw Error();
       const data = await response.text();
       if (task !== generation) return;
@@ -142,7 +204,10 @@ function startCard(ticket,piano) {
   }
   retry.addEventListener('click',loadGift);
   toggle.addEventListener('click',()=>showCode(field.type==='password'));
-  relock.addEventListener('click',loadGift);
+  relock.addEventListener('click',()=>{
+    loadGift();
+    $('#wish').focus({preventScroll:true});
+  });
   field.addEventListener('input',()=>{
     field.removeAttribute('aria-invalid');
     hint.textContent = '';
@@ -152,31 +217,30 @@ function startCard(ticket,piano) {
     if (!packet || submit.disabled) return;
     const task = generation;
     submit.disabled = true;
+    submit.textContent = 'Проверяю код…';
+    hint.textContent = '';
+    let pdf;
     try {
-      const pdf = await Envelope.open(field.value,ticket,packet);
-      if (task !== generation) return;
-      field.value = '';
-      packet = null;
-      form.hidden = true;
-      if (!pdf) {
-        message.textContent = 'Код подошёл! Сертификат ещё в пути. Загляни чуть позже!';
-        retry.hidden = false;
-        retry.textContent = 'Проверить ещё раз';
-        return;
-      }
-      claim.href = URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
-      claim.removeAttribute('target');
-      claim.download = 'Подарочный сертификат.pdf';
-      $('.claim span').textContent = 'Скачать сертификат';
-      panel.hidden = true;
-      claim.hidden = relock.hidden = false;
-      claim.focus({preventScroll:true});
+      pdf = await Envelope.open(field.value,ticket,packet);
     } catch {
       if (task !== generation) return;
       hint.textContent = 'Код не подошёл. Проверь написание и попробуй ещё раз.';
       field.setAttribute('aria-invalid','true');
       submit.disabled = false;
+      submit.textContent = 'Получить подарок';
+      return;
     }
+    if (task !== generation) return;
+    field.value = '';
+    packet = null;
+    form.hidden = true;
+    if (!pdf) {
+      message.textContent = 'Код подошёл! Сертификат ещё в пути. Загляни чуть позже!';
+      retry.hidden = false;
+      retry.textContent = 'Проверить ещё раз';
+      return;
+    }
+    showCertificate(pdf,task);
   });
   window.addEventListener('pagehide',clearGift);
   window.addEventListener('pageshow',e=>{ if (e.persisted && !reveal.hidden) loadGift(); });

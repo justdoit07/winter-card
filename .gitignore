@@ -19,3 +19,6 @@
 !delivery.js
 !letter-v3.bin
 !assets/piano-credits.txt
+!assets/pdf.min.js
+!assets/pdf.worker.min.js
+!assets/pdfjs-LICENSE.txt
