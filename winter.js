@@ -20,7 +20,7 @@ async function deliver() {
   const abort = new AbortController();
   const timer = setTimeout(()=>abort.abort(),25000);
   try {
-    const response = await fetch('letter-v3.bin',{credentials:'omit',redirect:'error',signal:abort.signal});
+    const response = await fetch('letter-v3.bin?v=4',{credentials:'omit',redirect:'error',signal:abort.signal});
     if (!response.ok) throw Error('delivery');
     const {template,piano} = await Delivery.open(ticket,await response.arrayBuffer());
     if (ticket !== Envelope.ticketFrom(location.hash)) return;
@@ -96,6 +96,7 @@ function startCard(ticket,piano) {
   const claim = $('.claim');
   const relock = $('.relock');
   const toggle = $('.view-key');
+  const submit = $('.unlock-button');
   let packet;
   let generation = 0;
   function showCode(visible) {
@@ -112,25 +113,30 @@ function startCard(ticket,piano) {
     panel.hidden = false;
     field.value = hint.textContent = message.textContent = '';
     field.removeAttribute('aria-invalid');
-    $('.unlock-button').disabled = false;
+    submit.disabled = false;
+    submit.textContent = 'Получить подарок';
     showCode(false);
     packet = null;
   }
   async function loadGift() {
     clearGift();
     const task = generation;
-    message.textContent = 'Проверяю праздничную почту…';
+    form.hidden = false;
+    submit.disabled = true;
+    submit.textContent = 'Загружаю подарок…';
     try {
       const response = await fetch('gift.txt',{cache:'no-store',credentials:'omit',redirect:'error'});
       if (!response.ok) throw Error();
       const data = await response.text();
       if (task !== generation) return;
       packet = Envelope.unpack(data);
-      message.textContent = '';
-      form.hidden = false;
+      submit.disabled = false;
+      submit.textContent = 'Получить подарок';
     } catch {
       if (task !== generation) return;
+      form.hidden = true;
       message.textContent = 'Не удалось загрузить подарок. Проверь подключение к интернету.';
+      retry.textContent = 'Попробовать ещё раз';
       retry.hidden = false;
     }
   }
@@ -143,9 +149,9 @@ function startCard(ticket,piano) {
   });
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    if (!packet || $('.unlock-button').disabled) return;
+    if (!packet || submit.disabled) return;
     const task = generation;
-    $('.unlock-button').disabled = true;
+    submit.disabled = true;
     try {
       const pdf = await Envelope.open(field.value,ticket,packet);
       if (task !== generation) return;
@@ -167,9 +173,9 @@ function startCard(ticket,piano) {
       claim.focus({preventScroll:true});
     } catch {
       if (task !== generation) return;
-      hint.textContent = 'Код не подошёл. Проверь буквы и цифры.';
+      hint.textContent = 'Код не подошёл. Проверь написание и попробуй ещё раз.';
       field.setAttribute('aria-invalid','true');
-      $('.unlock-button').disabled = false;
+      submit.disabled = false;
     }
   });
   window.addEventListener('pagehide',clearGift);
