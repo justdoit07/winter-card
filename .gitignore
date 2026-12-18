@@ -1,0 +1,18 @@
+# Only files for the public webpage may be tracked here.
+*
+!.gitignore
+!.nojekyll
+!index.html
+!winter.css
+!winter.js
+!envelope.js
+!gift.txt
+!assets/
+!assets/greatvibes.ttf
+!assets/lora.ttf
+!assets/nunito.ttf
+!assets/*-OFL.txt
+!assets/mobile.webp
+!assets/moroz.webp
+!assets/present.webp
+!assets/winter.webp
