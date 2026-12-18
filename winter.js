@@ -2,12 +2,52 @@
 
 const $ = s => document.querySelector(s);
 const scene = $('.scene');
-const music = $('.music');
+const music = $('.music[aria-controls]');
+const post = $('.post');
+const sound = $('.sound');
+const score = $('.score');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const reveal = $('.reveal');
 const welcome = $('.welcome');
 const visitor = $('.visitor');
 let hideTimer;
+
+// Keep play() inside the original tap, before any animation or asynchronous work.
+let wantsMusic = true;
+function setSound(on) {
+  wantsMusic = on;
+  sound.setAttribute('aria-pressed',String(on));
+  sound.title = on ? 'Выключить музыку' : 'Включить музыку';
+  sound.setAttribute('aria-label',sound.title);
+  if (!on) score.pause();
+}
+function playScore() {
+  if (!wantsMusic || !score.paused) return;
+  score.play().catch(error=>{
+    if (error.name !== 'AbortError') setSound(false);
+  });
+}
+sound.addEventListener('click',()=>{
+  if (music.classList.contains('attached')) stopPlayer();
+  setSound(!wantsMusic);
+  if (post.hidden || post.inert) playScore();
+});
+$('.unseal').addEventListener('click',()=>{
+  if (post.inert || post.hidden) return;
+  post.inert = true;
+  collapsePlayer();
+  playScore();
+  const seal = $('.wax').getBoundingClientRect();
+  burst(seal.left+seal.width/2,seal.top+seal.height/2);
+  post.classList.add('unsealing');
+  setTimeout(()=>{
+    post.hidden = true;
+    welcome.hidden = visitor.hidden = false;
+    window.scrollTo(0,0);
+    visitor.classList.add('arriving');
+    $('.welcome h1').focus({preventScroll:true});
+  },reduce.matches ? 0 : 1210);
+});
 
 // A request only fetches encrypted bytes. Neither part of the key is sent to GitHub.
 const retry = $('.retry');
@@ -109,7 +149,8 @@ window.addEventListener('pagehide',clearGift);
 window.addEventListener('pageshow',e=>{ if (e.persisted && !reveal.hidden) loadGift(); });
 
 function openGift() {
-  if (!reveal.hidden) return;
+  if (!reveal.hidden || !post.hidden) return;
+  visitor.classList.remove('arriving');
   const box = $('.box-hit').getBoundingClientRect();
   burst(box.left + box.width / 2, box.top + box.height * .18);
   collapsePlayer();
@@ -128,10 +169,15 @@ function restart() {
   clearGift();
   clearTimeout(hideTimer);
   reveal.hidden = true;
+  visitor.hidden = welcome.hidden = true;
   welcome.inert = visitor.inert = false;
-  visitor.hidden = welcome.hidden = false;
   scene.classList.remove('opened');
-  $('h1').focus({preventScroll:true});
+  post.classList.remove('unsealing');
+  post.hidden = post.inert = false;
+  if (music.classList.contains('attached')) stopPlayer();
+  score.pause();
+  score.currentTime = 0;
+  $('#salutation').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
 $('.open').addEventListener('click', openGift);
@@ -146,6 +192,7 @@ function collapsePlayer() {
 music.addEventListener('click',()=>{
   if (!player.hidden) return collapsePlayer();
   if (!$('.track iframe')) {
+    setSound(false);
     const frame = document.createElement('iframe');
     frame.title = 'Wham! — Last Christmas';
     frame.setAttribute('allow','autoplay; encrypted-media');
@@ -157,10 +204,13 @@ music.addEventListener('click',()=>{
   music.setAttribute('aria-expanded','true');
   player.hidden = false;
 });
-$('.stop-music').addEventListener('click',()=>{
+function stopPlayer() {
   $('.track').replaceChildren();
   music.classList.remove('attached');
   collapsePlayer();
+}
+$('.stop-music').addEventListener('click',()=>{
+  stopPlayer();
   music.focus({preventScroll:true});
 });
 document.addEventListener('click',e=>{

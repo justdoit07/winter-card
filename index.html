@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#c3defb">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://embed.music.apple.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://embed.music.apple.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Тайный Санта · Новогодний подарок для Юли</title>
   <meta name="description" content="Юля, у Деда Мороза есть для тебя маленький новогодний сюрприз!">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ctext y='40' font-size='41'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="winter.css">
+  <link rel="stylesheet" href="winter.css?v=2">
+  <link rel="preload" as="image" href="assets/moroz.webp" fetchpriority="low">
   <script src="envelope.js" defer></script>
-  <script src="winter.js" defer></script>
+  <script src="winter.js?v=2" defer></script>
 </head>
 <body>
   <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,13 +35,58 @@
       <symbol id="star" viewBox="0 0 32 44">
         <path d="M16 0C18 17 20 20 32 22 20 24 18 27 16 44 14 27 12 24 0 22 12 20 14 17 16 0Z" fill="currentColor"/>
       </symbol>
+      <linearGradient id="foil" x2="1" y2=".35">
+        <stop stop-color="#aa6920"/><stop offset=".23" stop-color="#efc263"/>
+        <stop offset=".45" stop-color="#ab6619"/><stop offset=".68" stop-color="#ffe4a0"/>
+        <stop offset="1" stop-color="#b87520"/>
+      </linearGradient>
+      <radialGradient id="berry" cx=".28" cy=".2" r=".78">
+        <stop stop-color="#ff9881"/><stop offset=".28" stop-color="#ec3827"/>
+        <stop offset=".75" stop-color="#b41615"/><stop offset="1" stop-color="#6b1513"/>
+      </radialGradient>
+      <g id="needles" fill="none" stroke-linecap="round">
+        <path stroke="#173f39" stroke-width="2.1" d="M0 0Q40 6 99 -1M4 1l34 -13M17 2l38 -17M26 2l33 12M31 3l39 -13M41 3l35 10M57 2l31 -9M60 2l29 6M74 2l27 -6M12 1l34 14"/>
+        <path stroke="#296654" stroke-width="1.85" d="M0 1l32 17M6 2l37 -18M12 2l35 10M23 2l34 -12M30 2l38 14M34 3l34 -16M39 2l39 7M51 2l32 -13M62 2l32 8M69 1l28 -8M71 1l30 2M77 1l30 -3"/>
+        <path stroke="#598d75" stroke-width="1.25" d="M4 2l29 -20M9 2l33 -14M9 2l36 14M21 2l31 -18M28 1l28 12M31 2l34 -11M36 3l34 5M41 3l31 -16M55 2l27 10M61 2l27 -10M73 1l24 5M82 1l19 -6"/>
+        <path stroke="#d6e8df" d="M13 1l32 -16M18 1l32 10M35 2l32 -13M47 3l32 7M65 1l31 -7M81 1l24 -3"/>
+      </g>
+      <symbol id="sprig" viewBox="0 0 216 160">
+        <g transform="translate(49 58)">
+          <use href="#needles" transform="rotate(114) scale(.92)"/>
+          <use href="#needles" transform="rotate(90) scale(.74)"/>
+          <use href="#needles" transform="rotate(67) scale(.73)"/>
+          <use href="#needles" transform="rotate(-52) scale(.56)"/>
+          <use href="#needles" transform="rotate(-25) scale(1.05)"/>
+          <use href="#needles" transform="translate(40 -8) rotate(-8) scale(1.14)"/>
+          <use href="#needles" transform="rotate(12) scale(.97)"/>
+          <use href="#needles" transform="rotate(155) scale(.44)"/>
+          <use href="#needles" transform="rotate(205) scale(.43)"/>
+          <g fill="url(#foil)">
+            <path d="M6 6Q60 4 131 26Q71 8 6 6M42 8Q55 -3 75 4Q64 14 42 8M67 13Q90 12 98 28Q80 28 67 13M91 15Q110 4 122 13Q108 22 91 15M113 20Q131 15 146 30Q127 32 113 20"/>
+          </g>
+          <g fill="url(#berry)">
+            <circle cx="-4" cy="-10" r="13"/><circle cx="23" cy="-6" r="12"/>
+            <circle cx="-14" cy="15" r="11"/><circle cx="8" cy="12" r="14"/>
+            <circle cx="37" cy="12" r="8"/><circle cx="0" cy="33" r="7"/>
+          </g>
+          <path fill="#f3faff" d="M-19 -12Q-15 -28 -5 -25Q6 -27 8 -13L2 -15Q-2 -18 -8 -12Q-11 -7 -19 -12M-4 9Q-1 -5 9 -3Q18 -6 21 5Q17 2 11 4Q5 10 3 6Z"/>
+        </g>
+      </symbol>
     </defs>
   </svg>
 
   <div class="scene">
     <div class="landscape" aria-hidden="true"></div>
+    <audio class="score" preload="auto" loop src="assets/snowfall.mp3"></audio>
     <header>
       <div class="brand"><svg aria-hidden="true"><use href="#flake"/></svg>Тайный Санта</div>
+      <button class="music sound" type="button" aria-label="Выключить музыку" title="Выключить музыку" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="loud" d="M15.5 8.5a5 5 0 0 1 0 7M18 5a9.5 9.5 0 0 1 0 14"/>
+          <path class="quiet" d="M16 10l5 5M21 10l-5 5"/>
+        </svg>
+      </button>
       <button class="music" type="button" aria-label="Музыка · Wham! — Last Christmas" aria-controls="player" aria-expanded="false" title="Wham! — Last Christmas">
         <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M10 21V7l13-3v14M10 11l13-3"/>
@@ -57,7 +103,31 @@
     </header>
 
     <main>
-      <div class="visitor">
+      <section class="post" aria-labelledby="salutation">
+        <h1 id="salutation" tabindex="-1"><span>Юля,</span> тебе письмо!</h1>
+        <button class="unseal" type="button" aria-label="Открыть письмо">
+          <span class="mail" aria-hidden="true">
+            <span class="lining"></span>
+            <span class="insert"><svg><use href="#flake"/></svg></span>
+            <span class="pocket"></span>
+            <span class="lid"></span>
+            <span class="edge"></span>
+            <span class="wax"><svg><use href="#flake"/></svg></span>
+            <svg class="sprig"><use href="#sprig"/></svg>
+            <svg class="sprig lower"><use href="#sprig"/></svg>
+            <svg class="spark s1"><use href="#star"/></svg>
+            <svg class="spark s2"><use href="#star"/></svg>
+            <svg class="spark s3"><use href="#star"/></svg>
+            <svg class="spark s4"><use href="#star"/></svg>
+          </span>
+          <span class="cta">
+            <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="24" height="18" rx="3"/><path d="M3 7l11 8 11-8"/>
+            </svg>Открыть письмо
+          </span>
+        </button>
+      </section>
+      <div class="visitor" hidden>
         <div class="santa">
           <div class="santa-art" role="img" aria-label="Улыбающийся Дед Мороз в красной шубе машет Юле варежкой и протягивает подарок.">
             <div class="body"></div><div class="wave"></div>
@@ -68,7 +138,7 @@
           <div class="box-hit" aria-hidden="true"></div>
         </div>
       </div>
-      <div class="welcome">
+      <div class="welcome" hidden>
         <h1 tabindex="-1">
           <span class="hello">Здравствуй,</span>
           <span class="name">Юля!
